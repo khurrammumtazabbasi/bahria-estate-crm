@@ -1,6 +1,8 @@
 import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
-import User from '../models/User';
+import User, { IUser } from '../models/User';
+
+type RequestWithUser = Request & { user?: IUser };
 
 interface JwtPayload {
   id: string;
@@ -39,7 +41,7 @@ export const protect = async (req: Request, res: Response, next: NextFunction): 
         return;
       }
 
-      req.user = foundUser;
+      (req as RequestWithUser).user = foundUser;
       next();
       return;
     } catch (err) {
@@ -73,7 +75,8 @@ export const protect = async (req: Request, res: Response, next: NextFunction): 
 
 // Restrict route to Director / CEO only
 export const adminOnly = (req: Request, res: Response, next: NextFunction): void => {
-  if (req.user && req.user.role === 'admin') {
+  const authReq = req as RequestWithUser;
+  if (authReq.user && authReq.user.role === 'admin') {
     next();
   } else {
     res.status(403).json({
