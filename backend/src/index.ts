@@ -15,7 +15,9 @@ const app = express();
 // Build allowed CORS origins list (local dev + deployed Vercel frontend)
 const allowedOrigins = [
   'http://localhost:5173',
-  ...(process.env.CLIENT_URL ? process.env.CLIENT_URL.split(',').map((u) => u.trim()) : [])
+  ...(process.env.CLIENT_URL
+    ? process.env.CLIENT_URL.split(',').map((u) => u.trim().replace(/\/+$/, ''))
+    : [])
 ];
 
 // Middlewares
