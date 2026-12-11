@@ -2,6 +2,19 @@
 
 A full-stack **Real Estate Lead Management & Email Outreach CRM** built for **Bahria Town Lahore** using the **MERN Stack + strict TypeScript**.
 
+- **Live App:** https://bahria-estate-crm-frontend.vercel.app/login
+- **GitHub Repository:** https://github.com/khurrammumtazabbasi/bahria-estate-crm
+
+---
+
+## Key Features
+
+- **Role-Based Portals:** Separate dashboards for **Director / CEO** (full agency control) and **Sales Agents** (strictly isolated assigned leads & workspace).
+- **Strict TypeScript & Modular Architecture:** End-to-end typed backend & frontend (`types/`, `utils/`, `services/`, `hooks/`, `context/`) with reusable helpers.
+- **CSV Bulk Import & Archiving:** Parse and assign `.csv` lead batches via PapaParse, reassign entire batches, and archive CEO-deleted files into a dedicated `deletedfiles` MongoDB collection.
+- **Automated Email Outreach:** Dynamic template tags (`{{ClientName}}`, `{{PropertyType}}`, `{{Sector}}`, `{{AgentName}}`) with live preview, Nodemailer SMTP dispatch, and automatic status update to `Contacted`.
+- **Session & Route Security:** JWT authentication stored in `sessionStorage` (zero `localStorage`), live countdown timer, `bcrypt` password hashing, and protected role routes.
+
 ---
 
 ## Tech Stack
@@ -17,7 +30,6 @@ A full-stack **Real Estate Lead Management & Email Outreach CRM** built for **Ba
 ```text
 bahria-estate-crm/
 ├── backend/
-│   ├── api/                # Vercel serverless entry (index.ts)
 │   ├── src/
 │   │   ├── config/         # MongoDB connection (db.ts) & Nodemailer (mailer.ts)
 │   │   ├── controllers/    # Auth, User/Staff, Leads, CSV Batches, Email Campaign
@@ -28,8 +40,7 @@ bahria-estate-crm/
 │   │   ├── utils/          # Reusable helpers (responseHelper, password, leadHelpers)
 │   │   └── index.ts        # Express app entry
 │   ├── seed.ts             # Seeds default Director / CEO account
-│   ├── tsconfig.json
-│   └── vercel.json
+│   └── tsconfig.json
 └── frontend/
     ├── src/
     │   ├── api/            # Axios instance & 401/JWT interceptors
