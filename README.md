@@ -60,28 +60,6 @@ After running the database seed (`npm run seed` in `backend/`), the default **Di
 
 ---
 
-## Environment Variables
-
-Create `backend/.env` locally (never commit `.env` to GitHub):
-
-```env
-PORT=5000
-MONGODB_URI=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/<dbname>
-JWT_SECRET=your_super_secret_jwt_key
-JWT_EXPIRES=1h
-EMAIL_USER=your_gmail_address@gmail.com
-EMAIL_PASS=your_gmail_app_password
-CLIENT_URL=http://localhost:5173
-```
-
-For production frontend deployment on Vercel, set:
-
-```env
-VITE_API_URL=https://your-backend-project.vercel.app/api
-```
-
----
-
 ## Local Development Setup
 
 ### 1. Backend Setup
