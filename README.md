@@ -107,10 +107,8 @@ cd frontend && npm run build
 Run both Backend API and built React Frontend together on port `5000`:
 
 ```bash
-# 1. Build backend and frontend dist folders
-cd backend && npm run build
-cd ../frontend && npm run build
-cd ..
+# 1. Build backend and frontend dist folders (use ';' instead of '&&' in Windows PowerShell)
+npm --prefix backend run build && npm --prefix frontend run build
 
 # 2. Build Docker image
 docker build -t bahria-estate-crm .
