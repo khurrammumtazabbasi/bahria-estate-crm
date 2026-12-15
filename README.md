@@ -54,6 +54,8 @@ bahria-estate-crm/
     │   └── utils/          # formatTime, jwtHelper, statusColors
     ├── tsconfig.json
     └── vercel.json
+├── Dockerfile              # Single-container production image (Backend + Frontend)
+└── .dockerignore
 ```
 
 ---
@@ -96,4 +98,23 @@ cd backend && npx tsc --noEmit
 
 # Frontend typecheck + Vite build
 cd frontend && npm run build
+```
+
+---
+
+## Docker Setup (Single Container)
+
+Run both Backend API and built React Frontend together on port `5000`:
+
+```bash
+# 1. Build backend and frontend dist folders
+cd backend && npm run build
+cd ../frontend && npm run build
+cd ..
+
+# 2. Build Docker image
+docker build -t bahria-estate-crm .
+
+# 3. Run container (open http://localhost:5000)
+docker run -p 5000:5000 --env-file backend/.env bahria-estate-crm
 ```
