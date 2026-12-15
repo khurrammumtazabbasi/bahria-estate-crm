@@ -1,6 +1,8 @@
 import dotenv from 'dotenv';
 dotenv.config();
 
+import fs from 'fs';
+import path from 'path';
 import express, { NextFunction, Request, Response } from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
@@ -12,16 +14,17 @@ import userRoutes from './routes/userRoutes';
 
 const app = express();
 
-// Build allowed CORS origins list (local dev + deployed Vercel frontend)
+// Build allowed CORS origins list (local dev + Docker single-container + deployed Vercel frontend)
 const allowedOrigins = [
   'http://localhost:5173',
+  `http://localhost:${process.env.PORT || 5000}`,
   ...(process.env.CLIENT_URL
     ? process.env.CLIENT_URL.split(',').map((u) => u.trim().replace(/\/+$/, ''))
     : [])
 ];
 
 // Middlewares
-app.use(helmet());
+app.use(helmet({ contentSecurityPolicy: false }));
 app.use(
   cors({
     origin: (origin, callback) => {
@@ -60,6 +63,19 @@ app.get('/api/health', (_req: Request, res: Response) => {
     timestamp: new Date().toLocaleString('en-PK', { timeZone: 'Asia/Karachi' })
   });
 });
+
+// Serve built React frontend in single-container Docker production mode
+const publicDir = path.join(__dirname, '../public');
+if (fs.existsSync(publicDir)) {
+  app.use(express.static(publicDir));
+  app.use((req: Request, res: Response, next: NextFunction) => {
+    if (req.path.startsWith('/api')) {
+      next();
+      return;
+    }
+    res.sendFile(path.join(publicDir, 'index.html'));
+  });
+}
 
 // Start local HTTP server only when not running on Vercel Serverless
 if (!process.env.VERCEL) {
