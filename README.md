@@ -103,17 +103,14 @@ cd frontend && npm run build
 
 ---
 
-## Docker Setup (Docker Compose — Single Container)
+## Docker Setup (Docker Compose)
 
-Run both Backend API and built React Frontend together on port `5000` with a single command:
+Build and run both Frontend (`http://localhost:5173`) and Backend (`http://localhost:5000`) together with a single command (Nginx automatically proxies `/api/*` to the backend container):
 
 ```bash
-# 1. Build backend and frontend dist folders (use ';' instead of '&&' in Windows PowerShell)
-npm --prefix backend run build && npm --prefix frontend run build
-
-# 2. Build & start container via Docker Compose (open http://localhost:5000)
+# Build & start both services together (open http://localhost:5173)
 docker compose up --build
 
-# Stop container
+# Stop both services
 docker compose down
 ```

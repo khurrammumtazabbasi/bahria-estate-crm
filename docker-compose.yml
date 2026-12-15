@@ -1,12 +1,22 @@
 services:
-  bahria-crm:
+  backend:
     build:
-      context: .
+      context: ./backend
       dockerfile: Dockerfile
-    image: khurrammumtazabbasi/bahria-estate-crm:latest
-    container_name: bahria-estate-crm
+    container_name: bahria-crm-backend
     ports:
       - "5000:5000"
     env_file:
       - ./backend/.env
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: bahria-crm-frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
     restart: unless-stopped
