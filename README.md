@@ -55,6 +55,7 @@ bahria-estate-crm/
     ├── tsconfig.json
     └── vercel.json
 ├── Dockerfile              # Single-container production image (Backend + Frontend)
+├── docker-compose.yml      # Single-command Docker Compose configuration
 └── .dockerignore
 ```
 
@@ -102,17 +103,17 @@ cd frontend && npm run build
 
 ---
 
-## Docker Setup (Single Container)
+## Docker Setup (Docker Compose — Single Container)
 
-Run both Backend API and built React Frontend together on port `5000`:
+Run both Backend API and built React Frontend together on port `5000` with a single command:
 
 ```bash
 # 1. Build backend and frontend dist folders (use ';' instead of '&&' in Windows PowerShell)
 npm --prefix backend run build && npm --prefix frontend run build
 
-# 2. Build Docker image
-docker build -t bahria-estate-crm .
+# 2. Build & start container via Docker Compose (open http://localhost:5000)
+docker compose up --build
 
-# 3. Run container (open http://localhost:5000)
-docker run -p 5000:5000 --env-file backend/.env bahria-estate-crm
+# Stop container
+docker compose down
 ```
